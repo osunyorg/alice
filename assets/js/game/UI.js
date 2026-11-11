@@ -1,4 +1,5 @@
 import { Popin } from "./ui/Popin";
+import { playAudioTagId } from "./utils/playAudio";
 
 class UI {
   constructor() {
@@ -34,7 +35,6 @@ class UI {
   }
   collectCoin(id) {
     this.coinsPicked += 1;
-    document.getElementById('sound-coin').play();
     this.closePopin(id)
     this.update();
     if (this.coinsTotal === this.coinsPicked) {
@@ -42,6 +42,7 @@ class UI {
       document.getElementById('gift-url').href = url;
       this.openPopin('game-end');
     }
+    playAudioTagId('sound-coin');
   }
   update() {
     document.querySelector('.coins__picked').innerHTML = this.coinsPicked;

@@ -1,5 +1,6 @@
 import UI from "js/game/UI";
 import Thing from "./Thing";
+import { playAudioTagId } from "../utils/playAudio";
 
 export default class Coin extends Thing {
   constructor(data) {
@@ -59,7 +60,7 @@ export default class Coin extends Thing {
     this.up.direction = -1;
     this.up.speed = 2;
     this.up.y = 0;
-    document.getElementById('swoosh').play();
+    playAudioTagId('swoosh');
   }
 
   anime() {

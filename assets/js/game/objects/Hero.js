@@ -2,6 +2,7 @@ import Controls from "js/game/Controls";
 import Character from "./Character"
 import { WORLD } from "js/game/data/world";
 import 'js/game/utils/lerp';
+import { playAudio } from "../utils/playAudio";
 export default class Hero extends Character {
   constructor({x = 0, y = 0}) {
     const width = 128 * WORLD.characters.scale,
@@ -126,7 +127,7 @@ export default class Hero extends Character {
     } else {
         this.currentAudio = this.audio1;
       }
-      this.currentAudio.play();
+      playAudio(this.currentAudio);
     }
   }
   update() {

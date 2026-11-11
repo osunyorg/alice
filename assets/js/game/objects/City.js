@@ -3,6 +3,7 @@ import SpeakingThing from "./SpeakingThing";
 import UI from "js/game/UI";
 import { game } from "js/game/MainGame";
 import Sign from "./Sign";
+import { playAudioTagId } from "../utils/playAudio";
 
 export default class City extends SpeakingThing {
   constructor(data) {
@@ -72,7 +73,7 @@ export default class City extends SpeakingThing {
 
   startCollide() {
     UI.openPopin(this.data.id);
-    document.getElementById('sound-city').play();
+    playAudioTagId('sound-city');
   }
 
   stopCollide() {

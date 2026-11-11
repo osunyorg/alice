@@ -1,5 +1,6 @@
 import { game } from "js/game/MainGame";
 import Thing from "./Thing";
+import { playAudioTagId } from "../utils/playAudio";
 
 export default class SpeakingThing extends Thing {
   constructor(parameters) {
@@ -18,7 +19,7 @@ export default class SpeakingThing extends Thing {
     this.dialog.style.display = "block";
     this.isSpeaking = true;
     this.updateDialog();
-    document.getElementById(voice).play();
+    playAudioTagId(voice);
   }
   stopSpeaking() {
     this.dialog.style.display = "none";
